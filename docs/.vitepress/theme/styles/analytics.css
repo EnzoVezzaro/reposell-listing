@@ -1,0 +1,17 @@
+.agentix-consent {
+  position: fixed;
+  z-index: 100;
+  inset-inline: 16px;
+  bottom: 16px;
+  width: fit-content;
+  max-width: min(490px, calc(100vw - 32px));
+  margin-inline: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-text-2, #646464);
+  border-radius: 8px;
+  background: var(--vp-c-bg, #fff);
+  color: var(--vp-c-text-1, #202020);
+}
+.agentix-consent div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.agentix-consent button { border: 1px solid currentColor; border-radius: 6px; padding: 4px 10px; }
+.agentix-consent button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -1,10 +1,11 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
-import { initAnalytics } from './analytics'
+import { trackPageview } from './analytics'
 
 import '../../branding/theme/styles/variables.css'
 import '../../branding/theme/styles/custom.css'
 import './styles/home.css'
+import './styles/analytics.css'
 
 import ReposellLayout from './ReposellLayout.vue'
 import { loadTheme } from './themes/loader.js'
@@ -38,8 +39,12 @@ if (typeof localStorage !== 'undefined') {
 export default {
   extends: DefaultTheme,
   Layout: ReposellLayout,
-  enhanceApp({ app }) {
-    initAnalytics()
+  enhanceApp({ app, router }) {
+    if (typeof window !== 'undefined') {
+      trackPageview()
+      router.onAfterRouteChanged = trackPageview
+      window.addEventListener('popstate', () => setTimeout(trackPageview, 0))
+    }
     app.component('VPButton', VPButton)
     app.component('VPCard', VPCard)
     app.component('VPBadge', VPBadge)
